@@ -822,6 +822,58 @@ a:hover { text-decoration-thickness: 2.5px; }
 }
 
 /* Mention sous une fiche projet (ex. code confidentiel) */
+/* ---------- Image agrandie ---------- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .9rem; }
+.gallery figure { margin: 0; }
+.gallery figcaption { margin-top: .4rem; font-size: .88rem; color: var(--muted); }
+.gallery .zoom { border: 1px solid var(--border); overflow: hidden; }
+.zoom { display: block; width: 100%; padding: 0; border-radius: 8px; cursor: zoom-in; position: relative; }
+.zoom img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.zoom::after {
+  content: "Agrandir"; position: absolute; right: .6rem; bottom: .6rem; padding: .25rem .7rem; border-radius: 999px;
+  background: rgb(15 14 19 / .78); color: #fff; font-size: .8rem; font-weight: 600; pointer-events: none;
+}
+.lightbox {
+  width: fit-content; max-width: 96vw; max-height: 94vh; margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; cursor: zoom-out;
+}
+.lightbox[open] { animation: sheet-in .25s var(--ease); }
+.lightbox::backdrop { background: rgb(5 5 10 / .85); }
+.lightbox__scroll { max-width: 96vw; max-height: 94vh; overflow: auto; }
+.lightbox__img { display: block; max-width: none; height: auto; }
+.lightbox.is-fit .lightbox__img { max-width: 96vw; max-height: 94vh; width: auto; object-fit: contain; }
+.lightbox__close {
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+
+/* ---------- Fiches projet : résultats, schéma, déroulé ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .8rem; margin: 0; }
+.stats div { display: flex; flex-direction: column-reverse; padding: 1rem; border-radius: 10px; background: var(--surface-2); }
+.stats dd { margin: 0; font-family: var(--font-title); font-weight: 600; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; color: var(--accent-text); }
+.stats dt { color: var(--muted); font-size: .9rem; }
+.figure { margin: 0; padding: 1rem; border-radius: 12px; background: var(--surface-2); color: var(--text); }
+.figure svg { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+.figure figcaption { margin-top: .8rem; font-size: .92rem; color: var(--muted); text-align: center; }
+.figure--code { margin-top: 1rem; padding: .6rem; }
+.fig__box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.fig__box--accent { stroke: var(--accent); }
+.fig__vm { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.fig__muted { fill: var(--muted); font-size: 12px; }
+.code { margin: 1rem 0 0; padding: 1rem 1.1rem; overflow-x: auto; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .85rem; line-height: 1.6; }
+.code code { font: inherit; white-space: pre; }
+.flow { counter-reset: f; display: grid; gap: .5rem; padding: 0; list-style: none; }
+.flow li { counter-increment: f; display: grid; grid-template-columns: 2rem 1fr; column-gap: .8rem; padding: .7rem .9rem; border-radius: 10px; background: var(--surface-2); }
+.flow li::before { content: counter(f); grid-row: span 2; align-self: center; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.flow strong { color: var(--text); }
+.flow span { color: var(--muted); font-size: .92rem; }
+.split { display: flex; gap: 4px; height: 12px; margin-top: 1.2rem; }
+.split i { border-radius: 6px; background: var(--accent); }
+.split i:nth-child(2) { background: var(--accent-2); }
+.split i:nth-child(3) { background: var(--accent-3); }
+.legend { margin-top: .8rem; display: grid; gap: .3rem; padding: 0; list-style: none; font-size: .95rem; }
+.legend b { color: var(--text); }
+
 .details__note { margin-top: 1.6rem; font-size: .92rem; font-style: italic; color: var(--muted); }
 
 /* =========================================================

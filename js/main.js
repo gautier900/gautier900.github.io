@@ -303,6 +303,23 @@
   // Clic sur le fond assombri = fermeture
   sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
 
+  /* ---------- Image agrandie (clic sur une image de la fiche) ---------- */
+  const lightbox = $('.lightbox');
+  const lightboxImg = $('.lightbox__img');
+  sheetBody.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-zoom]');
+    const img = btn && $('img', btn);
+    if (!img) return;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    // Écran assez large : l'image est ajustée à la fenêtre. Sur mobile, elle garde sa taille et se fait défiler.
+    lightbox.classList.toggle('is-fit', window.innerWidth >= 700);
+    lightbox.showModal();
+    $('.lightbox__scroll', lightbox).scrollTop = 0;
+  });
+  // Un clic n'importe où (image, fond ou croix) referme. Échap ne ferme que l'image, pas la fiche.
+  lightbox.addEventListener('click', () => lightbox.close());
+
   $$('.track').forEach((track) => {
     $('.track__btn', track).addEventListener('click', () => openSheet(track));
   });

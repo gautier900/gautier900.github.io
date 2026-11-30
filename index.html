@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gautier Beley — Développeur Full Stack · Portfolio BUT Informatique</title>
-  <meta name="description" content="Portfolio de Gautier Beley, étudiant en 3e année de BUT Informatique à Belfort, développeur full stack (Java, JavaScript, API REST). Recherche un stage de janvier à avril 2027.">
-  <meta name="keywords" content="Gautier Beley, développeur full stack, Java, JavaScript, C#, API REST, automatisation de tests, stage informatique, BUT informatique, Belfort">
+  <meta name="description" content="Portfolio de Gautier Beley, étudiant en 3e année de BUT Informatique à Belfort, développeur full stack (Java, JavaScript, Vue.js, Node.js). Recherche un stage de janvier à avril 2027.">
+  <meta name="keywords" content="Gautier Beley, développeur full stack, Java, JavaScript, C#, Vue.js, Node.js, API REST, Unity, automatisation de tests, stage informatique, BUT informatique, Belfort">
   <meta name="author" content="Gautier Beley">
   <meta property="og:title" content="Gautier Beley — Développeur Full Stack">
-  <meta property="og:description" content="Étudiant en 3e année de BUT Informatique. Stage chez APRR, UnderSpace, API REST : mes projets en playlist.">
+  <meta property="og:description" content="Étudiant en 3e année de BUT Informatique. Stage chez APRR, UnderSpace, GP Explorer, FPSUnity : mes projets en playlist.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gautier900.github.io/">
   <meta property="og:locale" content="fr_FR">
@@ -28,7 +28,7 @@
     "email": "mailto:gautier.beley06@gmail.com",
     "address": { "@type": "PostalAddress", "addressRegion": "Territoire de Belfort", "addressCountry": "FR" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "IUT Nord Franche-Comté" },
-    "knowsAbout": ["Java", "JavaScript", "C#", ".NET", "API REST", "Automatisation de tests", "Selenium", "Three.js"],
+    "knowsAbout": ["Java", "JavaScript", "C#", ".NET", "Vue.js", "Node.js", "API REST", "Automatisation de tests", "Selenium", "Three.js"],
     "sameAs": ["https://github.com/gautier900", "https://www.linkedin.com/in/gautier-beley"]
   }
   </script>
@@ -188,7 +188,7 @@
         <header class="section__head" data-num="02">
           <p class="kicker">Piste 02 · Playlist</p>
           <h2 id="titre-projets">Projets</h2>
-          <p class="section__intro">Mon stage, un projet personnel et deux projets universitaires. Cliquez sur un titre pour ouvrir sa fiche complète.</p>
+          <p class="section__intro">Mon stage, un projet personnel et trois projets universitaires. Cliquez sur un titre pour ouvrir sa fiche complète.</p>
         </header>
 
         <div class="playlist" role="region" aria-label="Liste des projets">
@@ -204,7 +204,7 @@
                 <span class="track__main">
                   <span class="cover cover--sm" aria-hidden="true">S4</span>
                   <span>
-                    <span class="track__title"><span class="track__name">Automatisation des tests de MAESTRO</span> <span class="badge">Single</span></span>
+                    <span class="track__title"><span class="track__name">Automatisation de tests fonctionnels</span> <span class="badge">Single</span></span>
                     <span class="track__artist">Stage · APRR (groupe Eiffage)</span>
                   </span>
                 </span>
@@ -214,24 +214,91 @@
               </button>
 
               <div class="track__details" hidden>
-                <p class="details__lead">Pendant mon stage chez APRR, j'ai automatisé les tests de l'application MAESTRO. Au lieu de vérifier chaque évolution à la main, des scénarios rejouent automatiquement les actions des utilisateurs et signalent tout ce qui ne fonctionne plus.</p>
+                <p class="details__lead">Pendant mon stage chez APRR, j'ai automatisé la vérification de plusieurs applications internes. Au lieu de refaire les mêmes contrôles à la main à chaque évolution, des scénarios rejouent seuls les gestes d'un utilisateur et signalent tout ce qui ne marche plus.</p>
                 <dl class="details__meta">
-                  <div><dt>Dates</dt><dd>avril – juin 2026</dd></div>
+                  <div><dt>Dates</dt><dd>7 avril – 12 juin 2026</dd></div>
                   <div><dt>Cadre</dt><dd>Stage de BUT 2</dd></div>
                   <div><dt>Entreprise</dt><dd>APRR · groupe Eiffage</dd></div>
+                  <div><dt>Équipe</dt><dd>Moi et un autre alternant</dd></div>
+                  <div><dt>Encadrement</dt><dd>Le chef du service : tuteur et référent métier</dd></div>
                   <div><dt>Mon rôle</dt><dd>Stagiaire en automatisation de tests</dd></div>
                 </dl>
-                <h4>Missions principales</h4>
+
+                <h4>Résultat</h4>
+                <dl class="stats">
+                  <div><dd>55</dd><dt>tests dans le cahier</dt></div>
+                  <div><dd>53</dd><dt>exécutés</dt></div>
+                  <div><dd>100&nbsp;%</dd><dt>de réussite (53 sur 53)</dt></div>
+                </dl>
+
+                <h4>Comment un test se lance</h4>
+                <figure class="figure">
+                  <svg viewBox="0 0 400 440" role="img" aria-labelledby="fig-vm-title fig-vm-desc">
+                    <title id="fig-vm-title">Lancement d'un test automatisé</title>
+                    <desc id="fig-vm-desc">Azure Test Plans envoie une demande d'exécution à un agent de test installé sur une machine virtuelle. L'agent exécute les tests sur les applications web et de bureau, puis renvoie les résultats à Azure Test Plans.</desc>
+                    <g font-family="inherit" font-size="13" text-anchor="middle" fill="currentColor">
+                      <rect x="40" y="8" width="320" height="58" rx="10" class="fig__box fig__box--accent"/>
+                      <text x="200" y="33" font-weight="600">Azure DevOps · Test Plans</text>
+                      <text x="200" y="53" class="fig__muted">je lance une campagne de tests</text>
+                      <text x="105" y="104" class="fig__muted">↓ demande d'exécution</text>
+                      <text x="295" y="104" class="fig__muted">↑ résultats</text>
+                      <rect x="16" y="126" width="368" height="304" rx="14" class="fig__vm"/>
+                      <text x="200" y="150" class="fig__muted">Machine virtuelle · réseau interne</text>
+                      <rect x="60" y="166" width="280" height="50" rx="10" class="fig__box"/>
+                      <text x="200" y="196" font-weight="600">Agent de test auto-hébergé</text>
+                      <text x="200" y="240" class="fig__muted">↓</text>
+                      <rect x="60" y="250" width="280" height="44" rx="10" class="fig__box fig__box--accent"/>
+                      <text x="200" y="277" font-weight="600">Exécution des tests</text>
+                      <text x="200" y="318" class="fig__muted">↓</text>
+                      <rect x="36" y="330" width="156" height="70" rx="10" class="fig__box"/>
+                      <text x="114" y="361" font-weight="600">Applications web</text>
+                      <text x="114" y="381" class="fig__muted">dans un navigateur</text>
+                      <rect x="208" y="330" width="156" height="70" rx="10" class="fig__box"/>
+                      <text x="286" y="361" font-weight="600">Applications</text>
+                      <text x="286" y="381" font-weight="600">de bureau</text>
+                    </g>
+                  </svg>
+                  <figcaption>Un test est écrit, rattaché à son cas de test, puis lancé depuis Azure DevOps sur une machine virtuelle qui renvoie le résultat.</figcaption>
+                </figure>
+                <p>Chaque test suit trois temps : préparer les données, agir comme un utilisateur, puis vérifier le résultat. Voici le vrai code d'un de mes tests, qui supprime deux éléments d'une liste puis contrôle l'affichage.</p>
+                <figure class="figure figure--code">
+                  <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : code d'un test automatisé"><img src="assets/stage/code-test.webp" width="870" height="328" loading="lazy" decoding="async" alt="Code C# d'un test automatisé en trois parties : Arrange remplace les données par un jeu de test et attend 1,5 seconde ; Act clique deux fois sur le bouton supprimer en attendant entre les clics ; Assert vérifie que le statut affiché correspond à la valeur attendue."></button>
+                  <figcaption>Extrait de mon code de test (C#). Les commentaires Arrange, Act et Assert marquent les trois temps. Cliquez sur l'image pour l'agrandir.</figcaption>
+                </figure>
+
+                <h4>Ce que j'ai réalisé</h4>
                 <ol class="details__tracklist">
-                  <li>Développement de tests fonctionnels automatisés, sur le web et sur le bureau, en C# / .NET avec Selenium</li>
-                  <li>Création et suivi des campagnes de tests dans Azure DevOps (Test Plans)</li>
-                  <li>Configuration de pipelines CI/CD en YAML, avec analyse de la qualité du code par SonarQube</li>
-                  <li>Tests et validation des évolutions de MAESTRO</li>
-                  <li>Maintenance du code de test et rédaction de la documentation technique</li>
+                  <li>Des tests fonctionnels automatisés, sur le web et sur le bureau, en C# / .NET avec Selenium</li>
+                  <li>La création et le suivi des campagnes de tests dans Azure DevOps (Test Plans)</li>
+                  <li>Des pipelines CI/CD en YAML, avec analyse de la qualité du code par SonarQube</li>
+                  <li>La maintenance du code de test et la rédaction de la documentation technique</li>
                 </ol>
+
+                <h4>Déroulé du stage</h4>
+                <ol class="flow">
+                  <li><strong>Intégration chez APRR</strong><span>Apprentissage du test automatisé</span></li>
+                  <li><strong>Appropriation de l'environnement</strong><span>Présentation de l'application</span></li>
+                  <li><strong>Écriture des cas de test</strong><span>Validation par le métier</span></li>
+                  <li><strong>Implémentation des cas de test</strong><span>Codage des tests</span></li>
+                  <li><strong>Association des tests</strong><span>Automatisation des tests</span></li>
+                  <li><strong>Rédaction de la documentation</strong><span>Présentation au métier</span></li>
+                </ol>
+                <div class="split" aria-hidden="true"><i style="flex:6"></i><i style="flex:2"></i><i style="flex:2"></i></div>
+                <ul class="legend">
+                  <li><b>6 semaines</b> de développement des tests automatisés</li>
+                  <li><b>2 semaines</b> de reporting et de documentation</li>
+                  <li><b>2 semaines</b> de développement de pipelines</li>
+                </ul>
+
                 <h4>Technologies</h4>
                 <ul class="chips"><li>C#</li><li>.NET</li><li>Selenium</li><li>Azure DevOps</li><li>YAML</li><li>SonarQube</li><li>Git</li></ul>
-                <p class="details__note">Projet réalisé en entreprise : le code est confidentiel.</p>
+
+                <h4>Défi &amp; solution</h4>
+                <p>Certains tests échouaient sans raison apparente. Les applications testées, créées avec Microsoft Power Apps et chargées de beaucoup de données, répondent à des vitesses variables et sont parfois instables. J'ai ajouté des temps d'attente contrôlés et des nouvelles tentatives automatiques : un test n'est déclaré en échec que si le problème persiste, ce qui écarte les faux échecs dus au serveur.</p>
+
+                <h4>Ce que j'en retiens</h4>
+                <p>Ne pas aller trop vite sur le codage. Mieux comprendre le besoin et prendre plus de temps de réflexion m'a aussi permis de mieux saisir les sujets métier.</p>
+                <p class="details__note">Projet réalisé en entreprise, avec l'accord d'APRR pour le présenter. Les schémas sont redessinés : le code et les applications restent confidentiels.</p>
               </div>
             </li>
 
@@ -258,96 +325,255 @@
                   <a class="btn btn--ghost btn--sm" href="https://github.com/gautier900/UnderSpace" target="_blank" rel="noopener">Code sur GitHub</a>
                 </div>
                 <dl class="details__meta">
-                  <div><dt>Année</dt><dd>2026</dd></div>
-                  <div><dt>Cadre</dt><dd>Projet personnel</dd></div>
-                  <div><dt>Contenu</dt><dd>151 artistes</dd></div>
+                  <div><dt>Année</dt><dd>novembre 2026</dd></div>
+                  <div><dt>Cadre</dt><dd>Projet personnel, en solo</dd></div>
+                  <div><dt>Contenu</dt><dd>plus de 180 artistes</dd></div>
                   <div><dt>Mise en ligne</dt><dd>GitHub Pages</dd></div>
                 </dl>
+
+                <h4>Aperçu</h4>
+                <div class="gallery">
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : la galaxie en 2D"><img src="assets/underspace/galaxie.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Carte du ciel avec des centaines de petites planètes colorées de tailles et de styles différents, et en haut la recherche, les filtres et les boutons Sorties, Six degrés, Blind test et Relier Deezer."></button>
+                    <figcaption>La galaxie en mode 2D : chaque planète est un rappeur.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : Six degrés"><img src="assets/underspace/six-degres.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Panneau Six degrés qui relie les artistes Slimka, thaHomey, 63OG et TH en 3 degrés, avec les morceaux en featuring, et le chemin tracé en pointillés sur la galaxie."></button>
+                    <figcaption>« Six degrés » : de Slimka à TH en 3 featurings.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : la galaxie des sorties"><img src="assets/underspace/sorties.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Vue Galaxie des sorties : une étoile au centre, des planètes d'artistes avec leurs pochettes en lunes, et la liste des 13 sorties de la semaine à gauche."></button>
+                    <figcaption>La galaxie des sorties : les nouveautés de la semaine gravitent autour d'une étoile.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : la page d'un artiste"><img src="assets/underspace/artiste.webp" width="1366" height="560" loading="lazy" decoding="async" alt="Page de l'artiste Jeune Morty : sa planète toxique violette, ses styles, ses boutons Écouter et Spotify, et des cartes avec 8 projets, 25 singles, l'année de ses débuts et sa dernière sortie."></button>
+                    <figcaption>La page d'un artiste, avec sa planète dessinée en temps réel.</figcaption>
+                  </figure>
+                </div>
+
                 <h4>Fonctionnalités principales</h4>
                 <ol class="details__tracklist">
                   <li>Une galaxie en 3D ou en 2D, avec des planètes dessinées en temps réel (shaders WebGL)</li>
-                  <li>Une recherche instantanée et des filtres par style et par badge</li>
+                  <li>Une recherche instantanée, des filtres par style et par badge, et des constellations qui relient un artiste à ses collaborations</li>
                   <li>Des pages artistes avec un lecteur intégré, les projets et les singles</li>
-                  <li>« Six degrés » : la plus courte chaîne de featurings entre deux artistes, calculée sur un graphe</li>
+                  <li>« Six degrés » : la plus courte chaîne de featurings entre deux artistes, calculée sur un graphe de 143 artistes et 321 featurings</li>
                   <li>Un blind test de 10 manches sur des extraits de 30 secondes</li>
                   <li>Des recommandations personnalisées à partir d'un profil Deezer public</li>
-                  <li>Les nouvelles sorties récupérées automatiquement chaque vendredi (GitHub Actions et API Deezer)</li>
+                  <li>La galaxie des sorties : les nouveautés récupérées automatiquement chaque vendredi (GitHub Actions et API Deezer)</li>
                 </ol>
+
                 <h4>Technologies</h4>
                 <ul class="chips"><li>JavaScript</li><li>Three.js</li><li>WebGL</li><li>Vite</li><li>Python</li><li>API Deezer</li><li>GitHub Actions</li></ul>
+
                 <h4>Défi &amp; solution</h4>
                 <p>Deezer n'accepte plus de nouvelles applications de connexion. Pour proposer quand même des recommandations personnalisées, le site lit le profil public de l'utilisateur à partir de son lien : aucun mot de passe n'est demandé et tout reste dans le navigateur.</p>
+                <p class="details__note">Les pochettes et les noms d'artistes appartiennent à leurs auteurs.</p>
               </div>
             </li>
 
-            <!-- ===== Projet 3 : API RESTful (SAÉ) ===== -->
+            <!-- ===== Projet 3 : GP Explorer (SAÉ S3-S4) ===== -->
             <li class="track" data-hue="320">
               <button class="track__btn" type="button" aria-haspopup="dialog">
                 <span class="track__num"><span class="track__index">3</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
                 <span class="track__main">
-                  <span class="cover cover--sm" aria-hidden="true">API</span>
+                  <span class="cover cover--sm" aria-hidden="true">GP</span>
                   <span>
-                    <span class="track__title"><span class="track__name">API de gestion d'une boutique</span></span>
+                    <span class="track__title"><span class="track__name">GP Explorer : billetterie, boutique et stands</span></span>
                     <span class="track__artist">Projet universitaire · Équipe de 5</span>
                   </span>
                 </span>
                 <span class="track__album col-hide">BUT 2</span>
-                <span class="track__tags col-hide-sm">API REST · CRUD</span>
+                <span class="track__tags col-hide-sm">Vue.js · Node.js · Express</span>
                 <span class="track__time">2026</span>
               </button>
 
               <div class="track__details" hidden>
-                <p class="details__lead">Une application pour gérer une boutique et ses prestataires. Je me suis occupé du back-end : l'API qui enregistre les données et les met à disposition de l'interface développée par le reste de l'équipe.</p>
+                <p class="details__lead">Un site web pour gérer un événement automobile de trois jours au Mans. Les visiteurs réservent leurs billets et achètent des articles, les prestataires (restaurateurs, équipes, marques) gèrent leur stand et leurs produits, et les organisateurs suivent les ventes et les visites.</p>
                 <dl class="details__meta">
                   <div><dt>Dates</dt><dd>sept. 2025 – mars 2026</dd></div>
-                  <div><dt>Cadre</dt><dd>Projet universitaire</dd></div>
+                  <div><dt>Cadre</dt><dd>Projet universitaire (SAÉ de BUT 2)</dd></div>
                   <div><dt>Équipe</dt><dd>5 personnes</dd></div>
-                  <div><dt>Mon rôle</dt><dd>Développement back-end</dd></div>
+                  <div><dt>Mon rôle</dt><dd>Full stack : interface, connexion, statistiques</dd></div>
                 </dl>
+
+                <h4>Aperçu</h4>
+                <div class="gallery">
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : la boutique"><img src="assets/gp-explorer/boutique.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Page Boutique et merch de GP Explorer : un moteur de recherche, des filtres par équipe et des cartes d'articles avec prix et stock."></button>
+                    <figcaption>La boutique : 27 articles, filtrables par équipe ou par prestataire.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : le panier"><img src="assets/gp-explorer/panier.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Page Mon panier : deux articles, un récapitulatif avec le total de 93 euros et le bouton Réserver maintenant."></button>
+                    <figcaption>Le panier avec son total. Il est conservé d'une visite à l'autre.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : la fenêtre de connexion"><img src="assets/gp-explorer/connexion.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Fenêtre de connexion avec les champs identifiant et mot de passe, des comptes de démonstration, et les boutons Se connecter avec Google et avec Discord."></button>
+                    <figcaption>La connexion : identifiant, Google ou Discord.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : le tableau de bord des statistiques"><img src="assets/gp-explorer/statistiques.webp" width="1366" height="850" loading="lazy" decoding="async" alt="Tableau de bord des statistiques : 12 billets vendus, 5 objets vendus, 922 visites, et un graphique des prestataires les plus visités."></button>
+                    <figcaption>Le tableau de bord de l'administrateur (données de démonstration).</figcaption>
+                  </figure>
+                </div>
+
+                <h4>Ce que fait l'application</h4>
+                <ol class="details__tracklist">
+                  <li>Une billetterie et une boutique, avec panier et réservation</li>
+                  <li>Un espace pour chaque prestataire : sa page, ses produits, son emplacement sur le circuit</li>
+                  <li>Une carte interactive du circuit, avec des demandes d'emplacement validées par l'administrateur</li>
+                  <li>Un tableau de bord avec les statistiques de visites et de ventes</li>
+                  <li>Un site en trois langues (français, anglais, espagnol) avec un mode sombre</li>
+                </ol>
+
                 <h4>Ce que j'ai réalisé</h4>
                 <ol class="details__tracklist">
-                  <li>Une API RESTful pour gérer la boutique et les prestataires</li>
-                  <li>La persistance des données, avec des opérations CRUD (créer, lire, modifier, supprimer)</li>
-                  <li>La coordination avec l'équipe front-end, qui utilise l'API pour l'interface</li>
+                  <li>La boutique côté visiteur : liste filtrable, fiche d'un article, panier avec total, réservation réservée aux comptes connectés</li>
+                  <li>L'espace du prestataire : ajout, modification et suppression de ses produits, et page « À propos » modifiable avec un éditeur de texte</li>
+                  <li>La connexion : fenêtre de connexion, connexion avec Google et Discord, droits d'accès selon le rôle sur toutes les pages</li>
+                  <li>Les billets : e-mail de confirmation à la commande et QR code propre à chaque utilisateur</li>
+                  <li>Les statistiques de billets et de boutique, du calcul côté API jusqu'aux graphiques</li>
+                  <li>Les traductions et le mode sombre</li>
                 </ol>
+
                 <h4>Technologies</h4>
-                <!-- TODO contenu : préciser le langage, le framework et la base de données utilisés -->
-                <ul class="chips"><li>API REST</li><li>CRUD</li><li>JSON</li></ul>
+                <ul class="chips"><li>Vue 3</li><li>Vite</li><li>Pinia</li><li>Node.js</li><li>Express</li><li>Sequelize</li><li>SQLite</li><li>PostgreSQL</li><li>JWT</li><li>OAuth (Google, Discord)</li><li>API REST</li><li>Swagger</li><li>Leaflet</li><li>Chart.js</li><li>Git</li></ul>
+
+                <h4>Défi &amp; solution</h4>
+                <p>L'application distingue trois rôles (visiteur, prestataire, administrateur) et chaque page a ses propres droits d'accès. Ces droits devaient durer d'une visite à l'autre, et le panier se vidait quand on rafraîchissait la page ou qu'on la quittait. J'ai mis en place un jeton JWT et un cookie sécurisé qui portent les informations de l'utilisateur : sa session et ses droits sont retrouvés à chaque visite, et son panier est sauvegardé pour lui.</p>
+                <p class="details__note">Les captures viennent de la version de démonstration, avec des données fictives. Le code est dans un dépôt privé.</p>
               </div>
             </li>
 
-            <!-- ===== Projet 4 : PuissanceX (SAÉ) ===== -->
-            <li class="track" data-hue="200">
+            <!-- ===== Projet 4 : FPSUnity (projet universitaire) ===== -->
+            <li class="track" data-hue="20">
               <button class="track__btn" type="button" aria-haspopup="dialog">
                 <span class="track__num"><span class="track__index">4</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
                 <span class="track__main">
-                  <span class="cover cover--sm" aria-hidden="true">PX</span>
+                  <span class="cover cover--sm" aria-hidden="true">FPS</span>
                   <span>
-                    <span class="track__title"><span class="track__name">PuissanceX : moteur de jeu et IA</span></span>
-                    <span class="track__artist">Projet universitaire</span>
+                    <span class="track__title"><span class="track__name">FPSUnity : survivre à des vagues de zombies</span></span>
+                    <span class="track__artist">Projet universitaire · Équipe de 5</span>
                   </span>
                 </span>
-                <span class="track__album col-hide">BUT 1</span>
-                <span class="track__tags col-hide-sm">Java · JavaFX · POO</span>
+                <span class="track__album col-hide">BUT 2</span>
+                <span class="track__tags col-hide-sm">Unity · C#</span>
                 <span class="track__time">2025</span>
               </button>
 
               <div class="track__details" hidden>
-                <p class="details__lead">Un jeu de plateau en Java avec une intelligence artificielle capable d'affronter le joueur. J'ai conçu le moteur de jeu et l'IA.</p>
+                <p class="details__lead">Un jeu de tir à la première personne, de type rogue-lite, où il faut survivre à dix manches de zombies de plus en plus nombreux. Le joueur peut choisir son niveau de difficulté et utiliser des capacités spéciales.</p>
+                <div class="details__links">
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/EthanRTZ/FPSUnity" target="_blank" rel="noopener">Code sur GitHub</a>
+                </div>
                 <dl class="details__meta">
-                  <div><dt>Dates</dt><dd>avril – juin 2025</dd></div>
-                  <div><dt>Cadre</dt><dd>Projet universitaire</dd></div>
-                  <div><dt>Mon rôle</dt><dd>Moteur de jeu et IA</dd></div>
+                  <div><dt>Dates</dt><dd>nov. – déc. 2025</dd></div>
+                  <div><dt>Cadre</dt><dd>Projet universitaire (BUT 2)</dd></div>
+                  <div><dt>Équipe</dt><dd>5 personnes</dd></div>
+                  <div><dt>Mon rôle</dt><dd>Zombies, manches, difficulté, capacités</dd></div>
                 </dl>
+
+                <h4>Aperçu</h4>
+                <div class="gallery">
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : une partie en cours"><img src="assets/fpsunity/en-jeu.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Vue à la première personne dans un décor de salles bleues : une barre de vie, le compteur Manche 1 sur 10, 5 zombies restants, les stimulants, les grenades, les munitions, la jauge de capacité, et deux zombies affichant 75 sur 75 et 150 sur 150 points de vie."></button>
+                    <figcaption>En jeu : manche 1 sur 10, 5 zombies restants, et deux types de zombies avec leurs points de vie (75 et 150).</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : l'écran de sélection de classe"><img src="assets/fpsunity/classe.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Écran Sélection de classe : Fusil d'assaut, 25 de dégâts, chargeur de 30, portée de 100 mètres, cadence de 0,1 seconde, avec les boutons Précédent, Suivant et Jouer."></button>
+                    <figcaption>Le choix de la classe : ici un fusil d'assaut (25 dégâts, chargeur de 30, portée de 100 m).</figcaption>
+                  </figure>
+                </div>
+
+                <h4>Comment se déroule une partie</h4>
+                <ol class="details__tracklist">
+                  <li>10 manches : chaque manche compte plus de zombies que la précédente</li>
+                  <li>3 niveaux de difficulté (facile, normal, difficile), qui changent le nombre de zombies et les dégâts qu'ils infligent</li>
+                  <li>4 types de zombies : normal, à distance, explosif et énorme</li>
+                  <li>La manche et le nombre de zombies restants s'affichent à l'écran</li>
+                </ol>
+
                 <h4>Ce que j'ai réalisé</h4>
                 <ol class="details__tracklist">
-                  <li>La logique des tours et les conditions de victoire</li>
-                  <li>Une intelligence artificielle qui joue contre l'utilisateur</li>
-                  <li>L'intégration du framework Boardifier</li>
-                  <li>La synchronisation entre le moteur et l'interface graphique JavaFX</li>
+                  <li>Les zombies : apparition des quatre types, dégâts, butin laissé à leur mort</li>
+                  <li>Le système de manches : enchaînement, délai entre deux manches, affichage et condition de victoire</li>
+                  <li>La difficulté : les trois niveaux et le menu pour la choisir</li>
+                  <li>Les capacités : une jauge qui se charge, puis des capacités que le joueur déclenche</li>
+                  <li>Des réglages dans le jeu : volume, sensibilité, menu pause et bouton quitter</li>
                 </ol>
+
                 <h4>Technologies</h4>
-                <ul class="chips"><li>Java</li><li>JavaFX</li><li>Boardifier</li><li>POO</li></ul>
+                <ul class="chips"><li>Unity 6</li><li>C#</li><li>NavMesh</li><li>TextMesh Pro</li><li>Git</li></ul>
+
+                <h4>Défi &amp; solution</h4>
+                <p>Il fallait régler le nombre de manches et l'apparition des différents types de zombies dans chaque manche, selon la difficulté. Pour que les zombies n'apparaissent pas dans des endroits impossibles, j'ai défini une zone d'apparition : un point et un rayon, où chaque zombie est placé au hasard. Pour que le réglage de difficulté ne se perde pas quand on change de scène du jeu, je l'ai stocké dans une variable qui persiste d'une scène à l'autre, et qui est aussi sauvegardée entre deux parties.</p>
+              </div>
+            </li>
+
+            <!-- ===== Projet 5 : PuissanceX (SAÉ d'IHM) ===== -->
+            <li class="track" data-hue="200">
+              <button class="track__btn" type="button" aria-haspopup="dialog">
+                <span class="track__num"><span class="track__index">5</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+                <span class="track__main">
+                  <span class="cover cover--sm" aria-hidden="true">PX</span>
+                  <span>
+                    <span class="track__title"><span class="track__name">PuissanceX : un Puissance 4 configurable avec IA</span></span>
+                    <span class="track__artist">Projet universitaire · Équipe de 5</span>
+                  </span>
+                </span>
+                <span class="track__album col-hide">BUT 1</span>
+                <span class="track__tags col-hide-sm">Java · JavaFX · MVC</span>
+                <span class="track__time">2025</span>
+              </button>
+
+              <div class="track__details" hidden>
+                <p class="details__lead">Une version configurable du Puissance 4 : plateau de 5×5 à 10×10, nombre de pions à aligner au choix, et possibilité de jouer contre une intelligence artificielle. Je me suis occupé de la logique du jeu et de l'IA.</p>
+                <div class="details__links">
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/LAFAYMehdi/PuissanceX" target="_blank" rel="noopener">Code sur GitHub</a>
+                </div>
+                <dl class="details__meta">
+                  <div><dt>Dates</dt><dd>avril – juin 2025</dd></div>
+                  <div><dt>Cadre</dt><dd>Projet universitaire (SAÉ d'IHM, BUT 1)</dd></div>
+                  <div><dt>Équipe</dt><dd>5 personnes</dd></div>
+                  <div><dt>Mon rôle</dt><dd>Logique du jeu et intelligence artificielle</dd></div>
+                </dl>
+
+                <h4>Aperçu</h4>
+                <div class="gallery">
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : le plateau de jeu"><img src="assets/puissancex/plateau.webp" width="867" height="581" loading="lazy" decoding="async" alt="Plateau de jeu de 7 colonnes et 6 lignes en damier gris et beige, avec l'indication Au tour de Joueur 1 (Humain), 22 pions restants sur 22 et un bouton Stop rouge."></button>
+                    <figcaption>Le plateau en cours de partie : tour du joueur, pions restants et bouton d'arrêt.</figcaption>
+                  </figure>
+                  <figure>
+                    <button class="zoom" type="button" data-zoom aria-label="Agrandir l'image : le taux de victoire des IA"><img src="assets/puissancex/ia-resultats.webp" width="1200" height="795" loading="lazy" decoding="async" alt="Diagramme en barres du taux de victoire : DecideComplexe 59,6 pour cent, DecideIntermediaire 81,7 pour cent, joueur aléatoire 8,7 pour cent."></button>
+                    <figcaption>Taux de victoire par stratégie lors des tournois de test de l'équipe : IA intermédiaire 81,7 %, IA à règles 59,6 %, joueur aléatoire 8,7 %.</figcaption>
+                  </figure>
+                </div>
+
+                <h4>Fonctionnalités principales</h4>
+                <ol class="details__tracklist">
+                  <li>Quatre modes de jeu : humain contre humain, contre une IA facile, contre une IA intermédiaire, ou IA contre IA</li>
+                  <li>Un plateau de 5×5 à 10×10 et un nombre de pions à aligner réglable</li>
+                  <li>Sept couleurs de pions au choix</li>
+                  <li>Détection automatique des victoires (en ligne, en colonne, en diagonale) et des matchs nuls</li>
+                  <li>Une animation de chute des pions, et des boutons pour rejouer ou quitter</li>
+                </ol>
+
+                <h4>Ce que j'ai réalisé</h4>
+                <ol class="details__tracklist">
+                  <li>La logique du jeu : règles, tour de jeu, traitement des coups, victoire et match nul</li>
+                  <li>Les deux intelligences artificielles : l'une suit des règles (gagner, bloquer, jouer au centre), l'autre évalue chaque coup (alignements possibles, centre, menaces)</li>
+                  <li>Les tests unitaires du modèle de jeu et de la fabrique de partie</li>
+                  <li>Une partie de l'interface graphique JavaFX, avec les boutons pour rejouer et quitter</li>
+                </ol>
+
+                <h4>Technologies</h4>
+                <ul class="chips"><li>Java</li><li>JavaFX</li><li>Boardifier</li><li>MVC</li><li>Tests unitaires</li><li>Git</li></ul>
+
+                <h4>Défi &amp; solution</h4>
+                <p>Le framework Boardifier nous était imposé et peu documenté, et il fallait relier la logique du jeu à l'interface JavaFX. Nous avons d'abord écrit une version en mode texte, qui a permis de valider les règles et les IA, puis nous avons branché cette logique sur l'interface graphique selon l'architecture MVC.</p>
+
+                <h4>Évolutions possibles</h4>
+                <p>Sauvegarder et charger une partie, gérer des scores, ajouter un mode avec temps limité et un mode multijoueur en réseau.</p>
               </div>
             </li>
           </ol>
@@ -373,7 +599,7 @@
           <article class="channel" style="--h:175">
             <div class="channel__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             <h3>Web &amp; API</h3>
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>API REST</li><li>Flask</li><li>Three.js</li><li>Vite</li></ul>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>API REST</li><li>Vue.js</li><li>Node.js</li><li>Express</li><li>Flask</li><li>Three.js</li><li>Vite</li></ul>
           </article>
           <article class="channel" style="--h:200">
             <div class="channel__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -624,6 +850,14 @@
       </header>
       <div class="sheet__body"></div>
     </div>
+  </dialog>
+
+  <!-- ============ IMAGE AGRANDIE (par-dessus la fiche) ============ -->
+  <dialog class="lightbox" aria-label="Image agrandie">
+    <button class="lightbox__close" type="button" aria-label="Fermer l'image">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="lightbox__scroll"><img class="lightbox__img" alt=""></div>
   </dialog>
 </body>
 </html>
