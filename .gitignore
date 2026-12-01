@@ -1,2 +1,5 @@
 node_modules/
 dist/
+
+# Profil de voix unslop (échantillons privés)
+.unslop/

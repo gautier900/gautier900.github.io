@@ -555,7 +555,6 @@ a:hover { text-decoration-thickness: 2.5px; }
 .footer { padding: 2.5rem 0 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
 .footer__inner p + p { margin-top: 0; }
-.footer__wink { opacity: .85; }
 
 /* =========================================================
    LECTEUR FIXE
