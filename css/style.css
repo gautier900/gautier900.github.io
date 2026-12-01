@@ -227,6 +227,7 @@ a:hover { text-decoration-thickness: 2.5px; }
 .track[data-hue="275"]  { --h: 275; }
 .track[data-hue="175"]  { --h: 175; }
 .track[data-hue="320"] { --h: 320; }
+.track[data-hue="20"]  { --h: 20; }
 .track[data-hue="200"] { --h: 200; }
 .track[data-hue="245"] { --h: 245; }
 .cover--xs { width: 48px; height: 48px; font-size: .7rem; border-radius: 6px; }
