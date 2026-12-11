@@ -269,9 +269,13 @@
   const sheetCover = $('.sheet__cover');
   let openTrack = null;
 
-  const openSheet = (track) => {
+  const tracks = $$('.track');
+  const sheetPrev = $('[data-sheet="prev"]');
+  const sheetNext = $('[data-sheet="next"]');
+
+  const fillSheet = (track) => {
     const details = $('.track__details', track);
-    if (!details) return;
+    if (!details) return false;
     const hue = track.dataset.hue || 18;
     const title = $('.track__title', track).cloneNode(true);
     $$('.badge', title).forEach((b) => b.remove());
@@ -285,13 +289,32 @@
 
     openTrack = track;
     track.classList.add('is-open');
-    sheet.showModal();
+    const i = tracks.indexOf(track);
+    sheetPrev.disabled = i === 0;
+    sheetNext.disabled = i === tracks.length - 1;
     $('.sheet__inner').scrollTop = 0;
+    return true;
+  };
+
+  const openSheet = (track) => {
+    if (!fillSheet(track)) return;
+    sheet.showModal();
     // js/effects.js fait « voler » la pochette de la piste jusqu'à la fiche
     document.dispatchEvent(new CustomEvent('fx:sheet-open', { detail: { track } }));
   };
 
   const closeSheet = () => sheet.close();
+
+  // Projet précédent / suivant sans repasser par la liste
+  const switchSheet = (step) => {
+    const target = tracks[tracks.indexOf(openTrack) + step];
+    if (!target) return;
+    openTrack.classList.remove('is-open');
+    fillSheet(target);
+  };
+  sheetPrev.addEventListener('click', () => switchSheet(-1));
+  sheetNext.addEventListener('click', () => switchSheet(1));
+  $('[data-sheet="close"]').addEventListener('click', closeSheet);
 
   sheet.addEventListener('close', () => {
     if (!openTrack) return;
@@ -320,7 +343,7 @@
   // Un clic n'importe où (image, fond ou croix) referme. Échap ne ferme que l'image, pas la fiche.
   lightbox.addEventListener('click', () => lightbox.close());
 
-  $$('.track').forEach((track) => {
+  tracks.forEach((track) => {
     $('.track__btn', track).addEventListener('click', () => openSheet(track));
   });
 

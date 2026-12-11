@@ -454,18 +454,17 @@ a:hover { text-decoration-thickness: 2.5px; }
   padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
   transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
 }
-.channel:hover { transform: translateY(-4px); border-color: hsl(var(--h) 70% 55% / .55); box-shadow: var(--shadow-soft), 0 22px 44px -22px hsl(var(--h) 75% 55% / .7); }
 .channel h3 { margin: 1.1rem 0 .9rem; }
 .channel__eq { display: flex; align-items: flex-end; gap: 5px; height: 40px; }
 .channel__eq i {
   flex: 1; height: 100%; border-radius: 3px; transform-origin: bottom;
   background: linear-gradient(to top, hsl(var(--h) 75% 50%), hsl(calc(var(--h) + 20) 85% 66%));
-  animation: eq 1.4s ease-in-out infinite;
 }
-.channel__eq i:nth-child(2) { animation-delay: -.3s; animation-duration: 1.1s; }
-.channel__eq i:nth-child(3) { animation-delay: -.8s; animation-duration: 1.6s; }
-.channel__eq i:nth-child(4) { animation-delay: -.5s; animation-duration: 1.2s; }
-.channel__eq i:nth-child(5) { animation-delay: -1s; animation-duration: 1.5s; }
+.channel__eq i:nth-child(1) { height: 55%; }
+.channel__eq i:nth-child(2) { height: 85%; }
+.channel__eq i:nth-child(3) { height: 40%; }
+.channel__eq i:nth-child(4) { height: 100%; }
+.channel__eq i:nth-child(5) { height: 65%; }
 
 /* ---------- Discographie (parcours) ---------- */
 .disco { position: relative; display: grid; gap: 1.5rem; padding-left: 0; }
@@ -487,7 +486,6 @@ a:hover { text-decoration-thickness: 2.5px; }
 .disco__card { padding: 1.3rem 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
 .disco__card h3 { color: var(--text); }
 .disco__where { margin: .25rem 0 .6rem; font-size: .92rem; font-weight: 500; color: var(--accent-text); }
-.disco__item:hover .disco__year { animation: spin 3s linear infinite; }
 
 /* ---------- Podcasts (veille) ---------- */
 .episodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 1rem; }
@@ -497,7 +495,6 @@ a:hover { text-decoration-thickness: 2.5px; }
   padding: 1.3rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--muted);
   transition: border-color .3s, transform .3s var(--ease), box-shadow .3s;
 }
-.episode:hover { transform: translateY(-4px); border-color: hsl(var(--h) 70% 55% / .55); box-shadow: var(--shadow-soft), 0 22px 44px -22px hsl(var(--h) 75% 55% / .7); }
 .episode .cover { --h: inherit; }
 .episode__meta { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); }
 .episode__title { color: var(--text); margin: .3rem 0 .4rem; font-size: 1.08rem; }
@@ -638,10 +635,20 @@ a:hover { text-decoration-thickness: 2.5px; }
 .sheet__title { font-size: clamp(1.5rem, 4vw, 2.2rem); margin-top: .3rem; }
 .sheet__body { padding: 0 2rem 2rem; color: var(--muted); }
 .sheet__body .details__lead { font-size: 1.12rem; color: var(--text); }
+/* Collée en haut de la fiche : reste visible pendant le défilement */
 .sheet__close {
-  position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  position: sticky; top: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  margin: 14px 14px -58px auto;
   display: grid; place-items: center; background: var(--surface-2); color: var(--text);
+  box-shadow: 0 2px 10px rgb(0 0 0 / .25);
 }
+/* Pied de fiche : projet précédent / suivant, toujours à portée */
+.sheet__nav {
+  position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+  padding: .7rem 1.2rem; background: var(--surface); border-top: 1px solid var(--border);
+}
+@media (max-width: 480px) { .sheet__nav .btn { padding-inline: .7rem; font-size: .8rem; } .sheet__nav-close { display: none; } }
+.sheet__nav .btn[disabled] { opacity: .35; cursor: default; }
 .sheet__close:hover { background: var(--border); }
 
 .details__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem; margin-top: 1.4rem; }
@@ -854,7 +861,7 @@ a:hover { text-decoration-thickness: 2.5px; }
 .stats dt { color: var(--muted); font-size: .9rem; }
 .figure { margin: 0; padding: 1rem; border-radius: 12px; background: var(--surface-2); color: var(--text); }
 .figure svg { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
-.figure figcaption { margin-top: .8rem; font-size: .92rem; color: var(--muted); text-align: center; }
+.figure figcaption { margin-top: .8rem; font-size: .92rem; color: var(--muted); text-align: left; max-width: 62ch; margin-inline: auto; }
 .figure--code { margin-top: 1rem; padding: .6rem; }
 .fig__box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
 .fig__box--accent { stroke: var(--accent); }
@@ -1026,24 +1033,8 @@ a:hover { text-decoration-thickness: 2.5px; }
 @keyframes sheet-fade { from { opacity: 0; } }
 .cover-ghost { position: fixed; z-index: 10; margin: 0; pointer-events: none; transform-origin: 0 0; }
 
-/* ---------- Compétences : projecteur qui suit le pointeur (Magic Card) ---------- */
-.channel { position: relative; isolation: isolate; overflow: hidden; }
-.channel::before, .channel::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  opacity: 0; transition: opacity .4s;
-}
-.channel::before {
-  z-index: -1;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--h) 85% 60% / .16), transparent 65%);
-}
-.channel::after {
-  padding: 1px;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--h) 90% 66% / .95), transparent 70%);
-  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
-  mask-clip: content-box, border-box;
-  mask-composite: exclude;
-}
-@media (hover: hover) { .channel:hover::before, .channel:hover::after { opacity: 1; } }
+/* ---------- Compétences ---------- */
+.channel { position: relative; }
 .fx .channel__eq { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease-out) .2s; }
 .fx .channel.is-in .channel__eq { clip-path: inset(0); }
 
@@ -1067,7 +1058,6 @@ a:hover { text-decoration-thickness: 2.5px; }
   mask-composite: exclude;
   opacity: 0; transition: background-position 1s var(--ease-out), opacity .3s;
 }
-@media (hover: hover) { .episode:hover::after { opacity: 1; background-position: 0 0; } }
 
 /* ---------- Pied de page : bord qui rebondit ---------- */
 .footer { position: relative; padding-top: 3.5rem; }
@@ -1082,3 +1072,15 @@ a:hover { text-decoration-thickness: 2.5px; }
    animations sont en pause (bouton du lecteur, mouvement réduit), sinon le
    disque resterait caché derrière la pochette. Seule la rotation s'arrête. */
 .is-paused .vinyl, .is-paused .vinyl-ring { animation-play-state: running, paused !important; }
+
+/* ---------- Retours de relecture ---------- */
+.facts li.facts__hl { color: var(--accent-text); }
+.facts li.facts__hl .facts__label { color: var(--accent-text); }
+.facts li.facts__hl strong { font-weight: 700; }
+.player__btn--label { display: inline-flex; align-items: center; width: auto; gap: .45rem; padding-inline: .8rem; font-family: var(--font-title); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+
+/* Les fiches et l'image agrandie apparaissent par une animation d'entrée (opacité 0 → 1).
+   Si les animations sont en pause (bouton du lecteur, ou mouvement réduit demandé par le
+   système, ce qui met la page en pause dès la première visite), cette entrée restait
+   figée à l'opacité 0 : le fond s'assombrissait sans que la fiche s'affiche. */
+.is-paused .sheet[open], .is-paused .lightbox[open], .is-paused .sheet.is-flipping[open] { animation-play-state: running !important; }

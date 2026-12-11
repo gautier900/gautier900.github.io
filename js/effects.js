@@ -258,22 +258,6 @@ function init() {
   });
 
   /* =========================================================
-     COMPÉTENCES : projecteur qui suit le pointeur
-     ========================================================= */
-  if (hoverable) {
-    $$('.channel').forEach((card) => {
-      let rect = null;
-      card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); });
-      card.addEventListener('pointermove', (e) => {
-        if (!rect) rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-      card.addEventListener('pointerleave', () => { rect = null; });
-    });
-  }
-
-  /* =========================================================
      PARCOURS : sillon qui se dessine, disques qui tournent
      ========================================================= */
   gsap.fromTo('.disco__progress', { scaleY: 0 }, {

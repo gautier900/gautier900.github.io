@@ -132,9 +132,9 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
               Écouter mes projets
             </a>
-            <a class="btn btn--ghost" href="assets/cv.pdf" download>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-              Télécharger mon CV
+            <a class="btn btn--ghost" href="assets/cv.pdf" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>
+              Voir mon CV
             </a>
           </div>
         </div>
@@ -173,7 +173,7 @@
 
             <ul class="facts">
               <li><span class="facts__label">Formation</span><span>BUT Informatique · IUT Nord Franche-Comté (Belfort)</span></li>
-              <li><span class="facts__label">Recherche</span><span>Stage de 10 à 14 semaines · janvier – avril 2027</span></li>
+              <li class="facts__hl"><span class="facts__label">Recherche</span><span><strong>Stage de 10 à 14 semaines · janvier – avril 2027</strong></span></li>
               <li><span class="facts__label">Localisation</span><span>Territoire de Belfort (90) · permis B, véhiculé</span></li>
               <li><span class="facts__label">Langues</span><span>Anglais B2 · Espagnol A2</span></li>
             </ul>
@@ -219,7 +219,7 @@
                   <div><dt>Dates</dt><dd>7 avril – 12 juin 2026</dd></div>
                   <div><dt>Cadre</dt><dd>Stage de BUT 2</dd></div>
                   <div><dt>Entreprise</dt><dd>APRR · groupe Eiffage</dd></div>
-                  <div><dt>Équipe</dt><dd>Moi et un autre alternant</dd></div>
+                  <div><dt>Équipe</dt><dd>Un autre alternant et moi</dd></div>
                   <div><dt>Encadrement</dt><dd>Le chef du service : tuteur et référent métier</dd></div>
                   <div><dt>Mon rôle</dt><dd>Stagiaire en automatisation de tests</dd></div>
                 </dl>
@@ -638,17 +638,25 @@
           <li class="disco__item" style="--h:275">
             <span class="disco__year">2027</span>
             <div class="disco__card">
-              <h3>BUT Informatique</h3>
-              <p class="disco__where">IUT Nord Franche-Comté · Belfort · 2024 – 2027</p>
-              <p>En 3<sup>e</sup> année, parcours Réalisation d'applications : conception, développement, validation.</p>
+              <h3>BUT 3 · BUT Informatique</h3>
+              <p class="disco__where">IUT Nord Franche-Comté · Belfort · 2026 – 2027</p>
+              <p>Troisième année, parcours Réalisation d'applications : conception, développement, validation. Je cherche un stage de janvier à avril 2027.</p>
             </div>
           </li>
           <li class="disco__item" style="--h:175">
             <span class="disco__year">2026</span>
             <div class="disco__card">
-              <h3>Stage en automatisation de tests</h3>
-              <p class="disco__where">APRR · groupe Eiffage · avril – juin 2026</p>
-              <p>Tests fonctionnels automatisés en C# / .NET, campagnes de tests sur Azure DevOps et pipelines CI/CD.</p>
+              <h3>BUT 2 · stage en automatisation de tests</h3>
+              <p class="disco__where">IUT Nord Franche-Comté · 2025 – 2026 · stage chez APRR (groupe Eiffage), avril – juin 2026</p>
+              <p>Tests fonctionnels automatisés en C# / .NET, campagnes de tests sur Azure DevOps et pipelines CI/CD. Projets de l'année : GP Explorer et FPSUnity.</p>
+            </div>
+          </li>
+          <li class="disco__item" style="--h:200">
+            <span class="disco__year">2025</span>
+            <div class="disco__card">
+              <h3>BUT 1</h3>
+              <p class="disco__where">IUT Nord Franche-Comté · 2024 – 2025</p>
+              <p>Première année du BUT Informatique. Projet de l'année : PuissanceX, un Puissance 4 en Java avec interface JavaFX.</p>
             </div>
           </li>
           <li class="disco__item" style="--h:320">
@@ -824,10 +832,11 @@
     </div>
 
     <div class="player__extra">
-      <a class="player__btn" href="assets/cv.pdf" download aria-label="Télécharger mon CV">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+      <a class="player__btn player__btn--label" href="assets/cv.pdf" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>
+        <span>Voir mon CV</span>
       </a>
-      <a class="player__btn" href="#accueil" aria-label="Revenir en haut de la page">
+      <a class="player__btn" href="#accueil" aria-label="Revenir en haut de la page" title="Revenir en haut de la page">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></svg>
       </a>
     </div>
@@ -847,6 +856,11 @@
         </div>
       </header>
       <div class="sheet__body"></div>
+      <nav class="sheet__nav" aria-label="Changer de projet">
+        <button class="btn btn--ghost btn--sm" type="button" data-sheet="prev">← Projet précédent</button>
+        <button class="btn btn--ghost btn--sm sheet__nav-close" type="button" data-sheet="close">Fermer</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-sheet="next">Projet suivant →</button>
+      </nav>
     </div>
   </dialog>
 
